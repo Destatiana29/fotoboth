@@ -465,10 +465,10 @@ async function renderNewspaperBroadsheet({
   ctx.font = `700 ${Math.round(68 * scale)}px "Playfair Display", Georgia, serif`;
   ctx.fillText('MARGAASIH KAB BANDUNG', w / 2, y, contentW - 12 * scale);
 
-  // Subtle script subtitle overlapping cleanly
-  y += Math.round(32 * scale);
+  // Subtle script subtitle with clean breathing room below masthead
+  y += Math.round(40 * scale);
   ctx.font = `700 ${Math.round(22 * scale)}px "Caveat", cursive`;
-  ctx.globalAlpha = 0.8;
+  ctx.globalAlpha = 0.82;
   ctx.fillText(
     customText && customText.trim()
       ? customText.trim()
@@ -481,7 +481,7 @@ async function renderNewspaperBroadsheet({
   ctx.restore();
 
   // Main Hero Photo #1
-  y += Math.round(22 * scale);
+  y += Math.round(20 * scale);
   const heroW = contentW;
   const heroH = Math.round(h * 0.37);
 
@@ -649,35 +649,66 @@ async function renderNewspaperBroadsheet({
     6
   );
 
-  // 2x2 Mini Vintage Archive Vignettes at bottom right
-  const gridTop = ry + Math.round(106 * scale);
-  const gridAvailH = Math.max(100 * scale, bottomLimit - 24 * scale - gridTop);
-  const tileW = (colW - miniGap) / 2;
-  const tileH = (gridAvailH - miniGap) / 2;
-  const labels = ['MARGAASIH', 'BANDUNG', 'MEMORIES', 'EST. 2026'];
+  // Editorial Divider + Stories Worth Keeping + Quote Box (replaces 4 cards)
+  const editorialY = ry + Math.round(108 * scale);
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = Math.max(1, 1.2 * scale);
+  ctx.beginPath();
+  ctx.moveTo(rightX, editorialY);
+  ctx.lineTo(rightX + colW, editorialY);
+  ctx.stroke();
 
-  for (let r = 0; r < 2; r++) {
-    for (let c = 0; c < 2; c++) {
-      const idx = r * 2 + c;
-      const tx = rightX + c * (tileW + miniGap);
-      const ty = gridTop + r * (tileH + miniGap);
-      ctx.fillStyle = idx % 2 === 0 ? '#DDD4C2' : '#CFC5B2';
-      ctx.fillRect(tx, ty, tileW, tileH);
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = Math.max(1, 1.2 * scale);
-      ctx.strokeRect(tx, ty, tileW, tileH);
+  const subHeadY = editorialY + Math.round(14 * scale);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.font = `700 ${Math.round(17 * scale)}px "Playfair Display", Georgia, serif`;
+  ctx.fillText('STORIES WORTH KEEPING', rightX + colW / 2, subHeadY, colW);
 
-      // Decorative halftone lines inside mini tile
-      ctx.fillStyle = ink;
-      ctx.globalAlpha = 0.16;
-      ctx.fillRect(tx + 8 * scale, ty + tileH * 0.55, tileW - 16 * scale, tileH * 0.3);
-      ctx.globalAlpha = 1;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = `700 ${Math.round(11 * scale)}px "Playfair Display", Georgia, serif`;
-      ctx.fillText(labels[idx], tx + tileW / 2, ty + tileH * 0.36);
-    }
-  }
+  const paraY = subHeadY + Math.round(26 * scale);
+  ctx.textAlign = 'left';
+  ctx.font = `400 ${Math.round(10.5 * scale)}px "Playfair Display", Georgia, serif`;
+  drawWrappedLines(
+    ctx,
+    'Setiap senyum kecil hari ini akan menjadi cerita paling hangat di masa depan. Dari Margaasih, Kab. Bandung, potret sederhana ini merayakan tawa yang tak ingin dilupakan.',
+    rightX,
+    paraY,
+    miniW,
+    14.5 * scale,
+    7
+  );
+  drawWrappedLines(
+    ctx,
+    'Waktu boleh terus berjalan, namun lembar koran ini menjaga kebersamaan kita tetap hidup—jujur, manis, dan penuh kenangan bersama orang tersayang.',
+    rightX + miniW + miniGap,
+    paraY,
+    miniW,
+    14.5 * scale,
+    7
+  );
+
+  // Pull-quote editorial box at bottom right
+  const quoteH = Math.round(68 * scale);
+  const quoteY = Math.max(paraY + Math.round(112 * scale), bottomLimit - quoteH - 12 * scale);
+  ctx.lineWidth = Math.max(1, 1.5 * scale);
+  ctx.strokeRect(rightX, quoteY, colW, quoteH);
+  ctx.strokeRect(rightX + 3 * scale, quoteY + 3 * scale, colW - 6 * scale, quoteH - 6 * scale);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `italic 600 ${Math.round(12.5 * scale)}px "Playfair Display", Georgia, serif`;
+  ctx.fillText(
+    '“Capture Your Little Moments,”',
+    rightX + colW / 2,
+    quoteY + quoteH * 0.36,
+    colW - 18 * scale
+  );
+  ctx.font = `700 ${Math.round(10 * scale)}px "Poppins", sans-serif`;
+  ctx.fillText(
+    'MAKE MEMORIES, ONE PICTURE AT A TIME.',
+    rightX + colW / 2,
+    quoteY + quoteH * 0.68,
+    colW - 18 * scale
+  );
   ctx.restore();
 
   // Optional bottom watermark

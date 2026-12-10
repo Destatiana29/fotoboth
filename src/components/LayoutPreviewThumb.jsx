@@ -23,9 +23,10 @@ export default function LayoutPreviewThumb({ layout, selected = false }) {
               <div className="h-1 w-full bg-[#1E1B18]/40" />
               <div className="h-0.5 w-full bg-[#1E1B18]/25" />
               <div className="h-0.5 w-4/5 bg-[#1E1B18]/25" />
-              <div className="grid grid-cols-2 gap-0.5 pt-0.5">
-                <div className="h-2.5 bg-[#1E1B18]/25" />
-                <div className="h-2.5 bg-[#1E1B18]/25" />
+              <div className="h-0.5 w-full bg-[#1E1B18]/25" />
+              <div className="h-0.5 w-5/6 bg-[#1E1B18]/25" />
+              <div className="mt-0.5 border border-[#1E1B18]/40 p-0.5">
+                <div className="h-0.5 w-full bg-[#1E1B18]/35" />
               </div>
             </div>
           </div>

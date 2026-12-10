@@ -274,12 +274,15 @@ export default function LandingPage() {
                           Abadikan momen spesial di Margaasih Kab. Bandung dalam gaya koran retro klasik.
                         </p>
                       </div>
-                      <div className="mt-1 grid grid-cols-2 gap-1">
-                        <div className="h-7 border border-[#1E1B18]/60 bg-[#ddd4c2] flex items-center justify-center text-[6px] font-bold">
-                          BDG
-                        </div>
-                        <div className="h-7 border border-[#1E1B18]/60 bg-[#cfc5b2] flex items-center justify-center text-[6px] font-bold">
-                          2026
+                      <div className="mt-1 border-t border-[#1E1B18]/40 pt-1">
+                        <p className="font-serif text-[7px] font-bold uppercase tracking-tight">
+                          Stories Worth Keeping
+                        </p>
+                        <p className="mt-0.5 text-[5.5px] leading-snug text-[#1E1B18]/75">
+                          Setiap senyum kecil hari ini menjadi cerita paling hangat di masa depan.
+                        </p>
+                        <div className="mt-1 border border-[#1E1B18] px-1 py-0.5 text-center font-serif text-[6px] italic font-semibold">
+                          “Capture Your Little Moments”
                         </div>
                       </div>
                     </div>
