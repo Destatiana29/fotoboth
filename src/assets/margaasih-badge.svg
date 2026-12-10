@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="54" fill="#FFD9E3" stroke="#493D48" stroke-width="4"/>
+  <circle cx="60" cy="60" r="44" fill="#FFF8F3" stroke="#EEA6BA" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <path d="M60 26L65 40L80 42L68 52L71 67L60 59L49 67L52 52L40 42L55 40L60 26Z" fill="#FFF0B8" stroke="#493D48" stroke-width="3" stroke-linejoin="round"/>
+  <text x="60" y="88" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="13" fill="#493D48">MARGAASIH</text>
+</svg>

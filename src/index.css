@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cream: #FFF8F3;
+  --color-soft-pink: #FFD9E3;
+  --color-rose-pink: #EEA6BA;
+  --color-pastel-blue: #C5D6F5;
+  --color-sage-green: #B9D9C2;
+  --color-dark-brown: #493D48;
+
+  --font-display: "Fredoka", "Poppins", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Poppins", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-cute: "Gaegu", cursive;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Fredoka", "Poppins", sans-serif;
+  }
+
+  body {
+    background-color: #FFF8F3;
+    color: #493D48;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #231B22;
+    color: #FFF8F3;
+  }
+}
+
+/* Scrapbook paper dot / grid subtle background */
+.bg-scrapbook-dots {
+  background-image: radial-gradient(#EEA6BA 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+}
+
+.dark .bg-scrapbook-dots {
+  background-image: radial-gradient(rgba(238, 166, 186, 0.22) 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+}
+
+.bg-scrapbook-grid {
+  background-image:
+    linear-gradient(to right, rgba(238, 166, 186, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(238, 166, 186, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .bg-scrapbook-grid {
+  background-image:
+    linear-gradient(to right, rgba(238, 166, 186, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(238, 166, 186, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Soft Korean photobooth shadows */
+.shadow-cute {
+  box-shadow: 0 10px 30px -8px rgba(73, 61, 72, 0.12), 0 4px 10px -4px rgba(238, 166, 186, 0.25);
+}
+
+.shadow-sticker {
+  box-shadow: 4px 5px 0px rgba(73, 61, 72, 0.16);
+}
+
+.dark .shadow-sticker {
+  box-shadow: 4px 5px 0px rgba(0, 0, 0, 0.45);
+}
+
+/* Washi tape effect */
+.washi-tape {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 217, 227, 0.85),
+    rgba(255, 217, 227, 0.85) 8px,
+    rgba(255, 248, 243, 0.85) 8px,
+    rgba(255, 248, 243, 0.85) 16px
+  );
+  backdrop-filter: blur(2px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #EEA6BA;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d9829b;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}
