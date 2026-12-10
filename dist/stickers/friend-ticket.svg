@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
-    <rect x="18" y="46" width="124" height="68" rx="14" fill="#FFD9E3" stroke="#493D48" stroke-width="5"/>
-    <path d="M52 46V114" stroke="#493D48" stroke-width="4" stroke-dasharray="6 6"/>
-    <text x="96" y="86" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#493D48">BESTIE</text>
-    <circle cx="35" cy="80" r="8" fill="#FFF8F3" stroke="#493D48" stroke-width="3.5"/>
-  </svg>

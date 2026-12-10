@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { assetUrl } from '../utils/assetUrl';
 
 export function CuteCameraIllustration({ className = 'w-28 h-28' }) {
   return (
@@ -71,7 +72,7 @@ export function FloatingDoodles() {
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute top-24 left-[5%] opacity-55 dark:opacity-30"
       >
-        <img src="/stickers/sparkle-trio.svg" alt="" className="w-12 h-12" />
+        <img src={assetUrl('/stickers/sparkle-trio.svg')} alt="" className="w-12 h-12" />
       </motion.div>
 
       <motion.div
@@ -79,7 +80,7 @@ export function FloatingDoodles() {
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
         className="absolute top-36 right-[6%] opacity-55 dark:opacity-30"
       >
-        <img src="/stickers/ribbon-pink.svg" alt="" className="w-14 h-14" />
+        <img src={assetUrl('/stickers/ribbon-pink.svg')} alt="" className="w-14 h-14" />
       </motion.div>
 
       <motion.div
@@ -87,7 +88,7 @@ export function FloatingDoodles() {
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
         className="hidden md:block absolute bottom-28 left-[4%] opacity-50 dark:opacity-25"
       >
-        <img src="/stickers/flower-daisy.svg" alt="" className="w-12 h-12" />
+        <img src={assetUrl('/stickers/flower-daisy.svg')} alt="" className="w-12 h-12" />
       </motion.div>
 
       <motion.div
@@ -95,7 +96,7 @@ export function FloatingDoodles() {
         transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
         className="hidden md:block absolute bottom-24 right-[5%] opacity-50 dark:opacity-25"
       >
-        <img src="/stickers/heart-pink.svg" alt="" className="w-12 h-12" />
+        <img src={assetUrl('/stickers/heart-pink.svg')} alt="" className="w-12 h-12" />
       </motion.div>
     </div>
   );

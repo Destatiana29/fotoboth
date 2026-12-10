@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 class SoundManager {
   constructor() {
     this.ctx = null;
@@ -34,7 +36,7 @@ class SoundManager {
 
   playShutter(muted = false) {
     this.playWav(
-      '/sounds/shutter.wav',
+      assetUrl('/sounds/shutter.wav'),
       () => {
         const ctx = this.getContext();
         if (!ctx) return;
@@ -57,7 +59,7 @@ class SoundManager {
 
   playCountdown(muted = false) {
     this.playWav(
-      '/sounds/countdown.wav',
+      assetUrl('/sounds/countdown.wav'),
       () => {
         const ctx = this.getContext();
         if (!ctx) return;
@@ -78,7 +80,7 @@ class SoundManager {
   }
 
   playComplete(muted = false) {
-    this.playWav('/sounds/complete.wav', null, muted);
+    this.playWav(assetUrl('/sounds/complete.wav'), null, muted);
   }
 
   startBackgroundMusic() {

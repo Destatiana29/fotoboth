@@ -35,7 +35,7 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <PhotoboothProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <div className="relative flex min-h-screen flex-col bg-[#FFF8F3] dark:bg-[#231B22] bg-scrapbook-dots transition-colors duration-300">
           <FloatingDoodles />
           <Navbar />

@@ -18,6 +18,7 @@ import PageTransition from '../components/PageTransition';
 import { CuteCameraIllustration } from '../components/Doodles';
 import { FRAME_TEMPLATES } from '../data/frames';
 import { usePhotobooth } from '../context/PhotoboothContext';
+import { assetUrl } from '../utils/assetUrl';
 
 const HOW_IT_WORKS = [
   {
@@ -181,14 +182,14 @@ export default function LandingPage() {
 
                 {/* Cute Ribbon Bow on top-left corner like newspaper photobox */}
                 <motion.img
-                  src="/stickers/ribbon-pink.svg"
+                  src={assetUrl('/stickers/ribbon-pink.svg')}
                   alt="Ribbon sticker"
                   animate={{ rotate: [-14, -8, -14], scale: [1, 1.05, 1] }}
                   transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
                   className="absolute -left-5 -top-6 z-20 w-16 h-16 drop-shadow"
                 />
                 <motion.img
-                  src="/stickers/bdg-margaasih.svg"
+                  src={assetUrl('/stickers/bdg-margaasih.svg')}
                   alt="Margaasih sticker"
                   animate={{ rotate: [6, 12, 6], y: [0, 5, 0] }}
                   transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
@@ -230,8 +231,8 @@ export default function LandingPage() {
                   {/* Hero Monochrome Photo */}
                   <div className="mt-1.5 relative aspect-[4/3] w-full overflow-hidden border border-[#1E1B18] bg-gradient-to-br from-[#e2dcd0] via-[#cfc8ba] to-[#b5aea0]">
                     <div className="flex h-full w-full items-center justify-center gap-3 grayscale contrast-125">
-                      <img src="/stickers/animal-bunny.svg" alt="Pose 1" className="h-20 w-20 object-contain drop-shadow" />
-                      <img src="/stickers/emoji-cool.svg" alt="Pose 2" className="h-18 w-18 object-contain drop-shadow" />
+                      <img src={assetUrl('/stickers/animal-bunny.svg')} alt="Pose 1" className="h-20 w-20 object-contain drop-shadow" />
+                      <img src={assetUrl('/stickers/emoji-cool.svg')} alt="Pose 2" className="h-18 w-18 object-contain drop-shadow" />
                     </div>
                     <span className="absolute bottom-1.5 right-1.5 bg-[#1E1B18]/80 px-2 py-0.5 text-[8px] font-bold tracking-wider text-[#EFE8DA]">
                       TAP TO SNAP ●
@@ -253,7 +254,7 @@ export default function LandingPage() {
                         The Little Moments: Stories of Margaasih
                       </p>
                       <div className="mt-1 aspect-[4/3] w-full border border-[#1E1B18] bg-[#d6cfc1] flex items-center justify-center grayscale">
-                        <img src="/stickers/friend-peace.svg" alt="Pose 2" className="h-11 w-11 object-contain" />
+                        <img src={assetUrl('/stickers/friend-peace.svg')} alt="Pose 2" className="h-11 w-11 object-contain" />
                       </div>
                       <p className="mt-1 font-hand text-[11px] font-bold leading-none text-[#1E1B18]">
                         Margaasih Kab Bandung
